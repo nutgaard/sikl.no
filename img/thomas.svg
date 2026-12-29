@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230" role="img" aria-label="Tegning av Thomas med rosa bøttehatt">
+  <defs>
+    <pattern id="fluff" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#ff7fc0"/>
+      <circle cx="3" cy="3" r="2.6" fill="none" stroke="#ffb3db" stroke-width="1.3"/>
+      <circle cx="8" cy="8" r="2.4" fill="none" stroke="#e8559f" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+
+  <!-- T-skjorte -->
+  <path d="M18 230 Q28 172 100 164 Q172 172 182 230Z" fill="#161616"/>
+  <!-- Rock-trykk -->
+  <path d="M70 200 L84 186 L92 196 L104 180 L112 194 L124 184 L132 200 L118 196 L110 208 L100 198 L90 210 L84 198Z" fill="#e0262b"/>
+  <circle cx="101" cy="216" r="9" fill="#f5c542"/>
+
+  <!-- Hals -->
+  <rect x="84" y="150" width="32" height="22" fill="#e9b28f"/>
+
+  <!-- Ører -->
+  <ellipse cx="52" cy="114" rx="8" ry="12" fill="#e9b28f"/>
+  <ellipse cx="148" cy="114" rx="8" ry="12" fill="#e9b28f"/>
+
+  <!-- Ansikt -->
+  <ellipse cx="100" cy="112" rx="48" ry="52" fill="#f3c6a2"/>
+
+  <!-- Skjegg -->
+  <path d="M53 108 Q54 174 100 176 Q146 174 147 108 Q142 136 124 138 Q100 128 76 138 Q58 136 53 108Z" fill="#c47a45"/>
+  <!-- Bart -->
+  <path d="M78 134 Q100 124 122 134 Q100 132 78 134Z" fill="#a9622f"/>
+
+  <!-- Smil -->
+  <path d="M82 142 Q100 160 118 142 Q100 150 82 142Z" fill="#fff" stroke="#6b3518" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Nese -->
+  <path d="M100 104 Q108 120 98 124" fill="none" stroke="#c9906b" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Øyne (lune smil-øyne) -->
+  <path d="M72 104 Q80 97 88 104" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M112 104 Q120 97 128 104" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="80" cy="104" r="2.5" fill="#3b82f6"/>
+  <circle cx="120" cy="104" r="2.5" fill="#3b82f6"/>
+  <!-- Smilerynker -->
+  <path d="M62 104 l-6 -3 M62 108 l-7 1" stroke="#d9a07c" stroke-width="2" stroke-linecap="round"/>
+  <path d="M138 104 l6 -3 M138 108 l7 1" stroke="#d9a07c" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Rosa bøttehatt -->
+  <path d="M30 86 Q100 66 170 86 Q176 98 160 98 Q100 84 40 98 Q24 98 30 86Z" fill="url(#fluff)" stroke="#d94a92" stroke-width="2"/>
+  <path d="M50 88 Q44 22 100 18 Q156 22 150 88 Q100 76 50 88Z" fill="url(#fluff)" stroke="#d94a92" stroke-width="2"/>
+
+  <!-- Roséglass -->
+  <g transform="translate(160 150)">
+    <path d="M0 0 L24 0 Q24 22 12 26 Q0 22 0 0Z" fill="#ffd1dc" stroke="#999" stroke-width="1.5"/>
+    <path d="M2 8 L22 8 Q21 21 12 24 Q3 21 2 8Z" fill="#ff8fa3"/>
+    <line x1="12" y1="26" x2="12" y2="44" stroke="#999" stroke-width="2"/>
+    <line x1="4" y1="44" x2="20" y2="44" stroke="#999" stroke-width="2"/>
+  </g>
+</svg>

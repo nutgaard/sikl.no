@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230" role="img" aria-label="Tegning av Andreas med caps og flanellskjorte">
+  <defs>
+    <pattern id="plaid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#2f6b3f"/>
+      <rect x="0" y="0" width="14" height="28" fill="#1c2a44" opacity="0.55"/>
+      <rect x="0" y="0" width="28" height="14" fill="#1c2a44" opacity="0.55"/>
+      <rect x="6" y="0" width="2" height="28" fill="#0f1626" opacity="0.5"/>
+      <rect x="0" y="6" width="28" height="2" fill="#0f1626" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Flanellskjorte -->
+  <path d="M16 230 Q26 170 100 162 Q174 170 184 230Z" fill="url(#plaid)" stroke="#16281c" stroke-width="2"/>
+  <!-- Svart t-skjorte under -->
+  <path d="M78 168 L122 168 L116 230 L84 230Z" fill="#141414"/>
+  <path d="M86 196 Q100 186 114 196 L110 212 L90 212Z" fill="#f29a2e"/>
+  <!-- Krage -->
+  <path d="M74 166 L96 182 L88 196Z" fill="url(#plaid)" stroke="#16281c" stroke-width="1.5"/>
+  <path d="M126 166 L104 182 L112 196Z" fill="url(#plaid)" stroke="#16281c" stroke-width="1.5"/>
+
+  <!-- Hals -->
+  <rect x="86" y="148" width="28" height="22" fill="#e8bc9c"/>
+
+  <!-- Hår bak -->
+  <path d="M58 92 Q52 126 62 132 L66 100Z" fill="#d6b25c"/>
+  <path d="M142 92 Q148 126 138 132 L134 100Z" fill="#d6b25c"/>
+
+  <!-- Ører -->
+  <ellipse cx="60" cy="116" rx="7" ry="11" fill="#e8bc9c"/>
+  <ellipse cx="140" cy="116" rx="7" ry="11" fill="#e8bc9c"/>
+
+  <!-- Ansikt -->
+  <ellipse cx="100" cy="114" rx="40" ry="50" fill="#f4cfb2"/>
+  <!-- Skjeggstubb -->
+  <path d="M64 124 Q68 162 100 164 Q132 162 136 124 Q128 146 100 148 Q72 146 64 124Z" fill="#c9a26a" opacity="0.55"/>
+
+  <!-- Øyne (ser litt opp, drømmende) -->
+  <ellipse cx="84" cy="110" rx="7" ry="6" fill="#fff"/>
+  <ellipse cx="116" cy="110" rx="7" ry="6" fill="#fff"/>
+  <circle cx="86" cy="107" r="3.5" fill="#4a90d9"/>
+  <circle cx="118" cy="107" r="3.5" fill="#4a90d9"/>
+  <circle cx="86" cy="107" r="1.5" fill="#111"/>
+  <circle cx="118" cy="107" r="1.5" fill="#111"/>
+  <path d="M75 100 Q84 96 92 100" fill="none" stroke="#b08a3e" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M108 100 Q116 96 125 100" fill="none" stroke="#b08a3e" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Nese -->
+  <path d="M100 112 Q106 126 97 128" fill="none" stroke="#cf9f80" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Munn (midt i en setning) -->
+  <ellipse cx="100" cy="142" rx="9" ry="6" fill="#7a2e2e"/>
+  <path d="M93 140 Q100 137 107 140" fill="none" stroke="#fff" stroke-width="2"/>
+
+  <!-- Trucker-caps: svart mesh bak -->
+  <path d="M58 92 Q56 40 100 36 Q144 40 142 92Z" fill="#1b1b1b"/>
+  <!-- Hvitt frontpanel -->
+  <path d="M68 88 Q64 42 100 38 Q136 42 132 88Z" fill="#f7f7f7" stroke="#ccc" stroke-width="1.5"/>
+  <!-- Logo: liten figur i fritt fall -->
+  <g stroke="#1c2a44" stroke-width="3" stroke-linecap="round" fill="none">
+    <circle cx="94" cy="56" r="4" fill="#1c2a44"/>
+    <path d="M97 60 L110 70"/>
+    <path d="M102 64 L114 58"/>
+    <path d="M101 63 L90 70"/>
+    <path d="M110 70 L118 78 M110 70 L104 80"/>
+  </g>
+  <!-- Skygge -->
+  <path d="M52 90 Q100 78 152 90 Q156 100 100 98 Q44 100 52 90Z" fill="#111"/>
+  <circle cx="100" cy="37" r="3" fill="#111"/>
+
+  <!-- Hvitvinsglass -->
+  <g transform="translate(14 150)">
+    <path d="M0 0 L24 0 Q24 22 12 26 Q0 22 0 0Z" fill="#f4f8ff" stroke="#999" stroke-width="1.5"/>
+    <path d="M2 9 L22 9 Q21 21 12 24 Q3 21 2 9Z" fill="#f3e9a6"/>
+    <line x1="12" y1="26" x2="12" y2="44" stroke="#999" stroke-width="2"/>
+    <line x1="4" y1="44" x2="20" y2="44" stroke="#999" stroke-width="2"/>
+  </g>
+</svg>

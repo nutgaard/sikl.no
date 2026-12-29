@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Har Andreas kjøpt sikl ennå? – sikl.no</title>
+  <meta name="description" content="Det korte svaret er nei. Thomas maser.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --pink: #ff4fa3; --ink: #141414; --muted: #6b6b6b; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: #fffaf3;
+      overflow-x: hidden;
+    }
+    nav {
+      display: flex; gap: 1.5rem; justify-content: center;
+      padding: 1rem; font-size: .9rem;
+    }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover, nav a[aria-current] { color: var(--ink); text-decoration: underline; }
+
+    main {
+      flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 1rem 1.5rem 0;
+    }
+    .question {
+      font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+      max-width: 38ch; margin: 0; color: var(--muted); font-weight: 500;
+    }
+    .answer {
+      font-family: Impact, "Arial Black", "Helvetica Neue", sans-serif;
+      font-size: clamp(9rem, 32vw, 22rem);
+      line-height: .9; margin: .5rem 0 1rem;
+      letter-spacing: -.02em;
+    }
+    .counter {
+      display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center;
+      margin: 0 0 .5rem;
+    }
+    .unit {
+      background: var(--ink); color: #fff; border-radius: .6rem;
+      padding: .6rem .9rem; min-width: 5.5rem;
+    }
+    .unit b { display: block; font-size: 2rem; font-variant-numeric: tabular-nums; }
+    .unit span { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+    .counter-label { color: var(--muted); margin: 0 0 1.5rem; }
+
+    .status {
+      font-size: 1rem; margin: 0 0 1rem; min-height: 1.5em;
+      transition: opacity .3s;
+    }
+    .status strong { color: var(--pink); }
+
+    .stats { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; color: var(--muted); font-size: .9rem; margin: 0; padding: 0; list-style: none; }
+    .stats b { color: var(--ink); }
+
+    .guys {
+      display: flex; justify-content: center; align-items: flex-end; gap: 0;
+      margin-top: 2rem;
+    }
+    .guys img { width: clamp(140px, 22vw, 220px); display: block; transition: transform .2s; }
+    .guys img:hover { transform: translateY(-8px) rotate(-3deg); }
+
+
+    .guys figure { margin: 0; position: relative; }
+    .bubble {
+      position: absolute; top: -.5rem; white-space: nowrap;
+      background: #fff; border: 2px solid var(--ink); border-radius: 1rem;
+      padding: .35rem .75rem; font-weight: 700; font-size: .95rem;
+    }
+    .bubble::after {
+      content: ""; position: absolute; bottom: -9px; width: 14px; height: 14px;
+      background: #fff; border: 2px solid var(--ink); border-top: 0; border-left: 0;
+      transform: rotate(45deg);
+    }
+    .bubble.left { left: -1.5rem; color: var(--pink); }
+    .bubble.left::after { right: 1.5rem; }
+    .bubble.right { right: -1rem; color: var(--muted); }
+    .bubble.right::after { left: 1.5rem; }
+    .bubble.pop { animation: pop .3s ease; }
+    @keyframes pop { 0% { transform: scale(.6) } 70% { transform: scale(1.15) } 100% { transform: scale(1) } }
+    .nag {
+      margin-top: 1.5rem; font: inherit; font-weight: 700; font-size: 1.05rem;
+      background: var(--pink); color: #fff; border: 0; border-radius: 99px;
+      padding: .8rem 1.8rem; cursor: pointer; box-shadow: 0 4px 0 #c2307a;
+    }
+    .nag:active { transform: translateY(3px); box-shadow: 0 1px 0 #c2307a; }
+    .nag-note { color: var(--muted); font-size: .9rem; min-height: 1.4em; margin: .75rem 0 0; }
+
+    footer { text-align: center; padding: 1rem; font-size: .8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Produkter</a>
+    <a href="status.html" aria-current="page">Status</a>
+    <a href="team.html">Team SIKL</a>
+  </nav>
+
+  <main>
+    <p class="question">Har Andreas kjøpt downhill-sikl ennå?</p>
+    <h1 class="answer">NEI.</h1>
+
+    <div class="counter" aria-live="off">
+      <div class="unit"><b id="d">0</b><span>dager</span></div>
+      <div class="unit"><b id="h">00</b><span>timer</span></div>
+      <div class="unit"><b id="m">00</b><span>min</span></div>
+      <div class="unit"><b id="s">00</b><span>sek</span></div>
+    </div>
+    <p class="counter-label">siden Thomas sa «du MÅ bare kjøpe deg sikl» på fylla</p>
+
+    <p class="status" id="status">Siste oppdatering: <strong>Andreas ser på sykler på Finn.</strong></p>
+
+    <ul class="stats">
+      <li>Sikler Thomas har: <b>1</b></li>
+      <li>Sikler Andreas har: <b>0</b></li>
+      <li>Turer Thomas har kjørt: <b>mange</b></li>
+      <li>Ganger Thomas har mast: <b id="mas">0</b></li>
+    </ul>
+
+    <div class="guys">
+      <figure>
+        <span class="bubble left" id="bubble-t">Kjøp sikl!</span>
+        <img src="img/thomas.svg" alt="Thomas">
+      </figure>
+      <figure>
+        <span class="bubble right" id="bubble-a">Til våren.</span>
+        <img src="img/andreas.svg" alt="Andreas">
+      </figure>
+    </div>
+
+    <button class="nag" id="nag">Mas på Andreas</button>
+    <p class="nag-note" id="nag-note"></p>
+  </main>
+
+  <footer>sikl.no · Ingen sikler ble skadet i produksjonen av denne nettsiden, for Andreas har ingen.</footer>
+
+  <script>
+    // Samtalen fant sted natt til 29. desember 2026.
+    const START = new Date('2026-12-28T23:47:00+01:00');
+    // Thomas maser i snitt én gang hvert 20. minutt (konservativt anslag)
+    const MAS_INTERVAL_S = 20 * 60;
+    const pad = n => String(n).padStart(2, '0');
+    const el = id => document.getElementById(id);
+    let extraMas = Number(localStorage.getItem('sikl-mas') || 0);
+
+    function tick() {
+      const total = Math.max(0, Math.floor((Date.now() - START) / 1000));
+      let diff = total;
+      const d = Math.floor(diff / 86400); diff %= 86400;
+      const h = Math.floor(diff / 3600);  diff %= 3600;
+      const m = Math.floor(diff / 60);
+      const s = diff % 60;
+      el('d').textContent = d;
+      el('h').textContent = pad(h);
+      el('m').textContent = pad(m);
+      el('s').textContent = pad(s);
+      el('mas').textContent = (Math.floor(total / MAS_INTERVAL_S) + extraMas).toLocaleString('nb-NO');
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    const statuses = [
+      'Andreas ser på sikler på Finn.',
+      'Thomas har sendt Andreas en Finn-annonse. Igjen.',
+      'Andreas venter på riktig tilbud.',
+      'Thomas har vært ute og kjørt. Han sendte bilder til Andreas.',
+      'Andreas skal bare se an været.',
+      'Andreas har sett tre YouTube-videoer og føler seg klar.',
+      'Thomas: «Du kan bare låne min en gang.» Andreas: «Kanskje.»',
+      'Andreas diskuterer 27,5" mot 29" i gruppechatten. Thomas svarer «bare KJØP».',
+      'Andreas har kjøpt nye hansker. Det teller nesten.',
+      'Thomas har sendt Andreas et Strava-skjermbilde uten kommentar.',
+      'Andreas venter på våren.',
+      'Andreas venter på lønning.',
+      'Thomas har kjørt flere vertikalmeter denne uka enn Andreas har i hele livet.',
+      '«Vi må bare få booka en tur til Hafjell først.» – Andreas',
+      'Thomas har lagt en sikl i handlekurven til Andreas. Andreas har lukket fanen.',
+    ];
+    let i = 0;
+    const status = el('status');
+    setInterval(() => {
+      i = (i + 1) % statuses.length;
+      status.style.opacity = 0;
+      setTimeout(() => {
+        status.innerHTML = 'Siste oppdatering: <strong></strong>';
+        status.querySelector('strong').textContent = statuses[i];
+        status.style.opacity = 1;
+      }, 300);
+    }, 4000);
+
+    // Mas-knappen
+    const nags = [
+      'KJØP SIKL!',
+      'Det er salg nå, altså!',
+      'Jeg har kjørt TRE turer denne uka!',
+      'Du kan låne min!',
+      'Hafjell venter ikke!',
+      'Jeg sendte deg en lenke.',
+      'Har du sett på den jeg sendte?',
+      'Bare kjøp en brukt, da!',
+      'Våren kommer FORT.',
+      'Hjelm har du jo nesten.',
+    ];
+    const replies = [
+      'Til våren.',
+      'Skal se på det.',
+      'Hmm, ja.',
+      'Kanskje.',
+      'Etter jul.',
+      'Jeg har sett på noen.',
+      'Det er litt dyrt da.',
+      'Ja ja ja.',
+      'Hvilken lenke?',
+      'Jeg har jo caps.',
+    ];
+    el('nag').addEventListener('click', () => {
+      extraMas++;
+      localStorage.setItem('sikl-mas', extraMas);
+      tick();
+      const k = Math.floor(Math.random() * nags.length);
+      el('bubble-t').textContent = nags[k];
+      el('bubble-a').textContent = '…';
+      el('bubble-t').classList.remove('pop'); void el('bubble-t').offsetWidth; el('bubble-t').classList.add('pop');
+      setTimeout(() => {
+        el('bubble-a').textContent = replies[Math.floor(Math.random() * replies.length)];
+      }, 900);
+      el('nag-note').textContent = `Du har mast ${extraMas} ${extraMas === 1 ? 'gang' : 'ganger'}. Andreas har kjøpt 0 sikler.`;
+    });
+  </script>
+</body>
+</html>

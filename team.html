@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team SIKL – Rytterne</title>
+  <meta name="description" content="Møt Team SIKL, Norges mest lovende downhill-lag på papiret.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --ink: #121212; --paper: #f4f1ea; --muted: #6d6a63; --pink: #ff4fa3; --green: #2f6b3f; --navy: #1c2a44; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    nav { display: flex; gap: 1.5rem; justify-content: center; padding: 1rem; font-size: .9rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover, nav a[aria-current] { color: var(--ink); text-decoration: underline; }
+
+    .intro { text-align: center; padding: 3rem 1.5rem 1rem; }
+    .intro .eyebrow { max-width: none; text-align: center; text-transform: uppercase; letter-spacing: .3em; font-size: .75rem; color: var(--muted); margin: 0; }
+    .intro h1 {
+      font-family: Impact, "Arial Black", sans-serif; font-weight: 400;
+      font-size: clamp(3.5rem, 12vw, 8rem); margin: .25rem 0; line-height: 1; letter-spacing: .02em;
+    }
+    .intro p { max-width: 52ch; margin: 1rem auto 0; color: var(--muted); line-height: 1.6; }
+
+    .riders {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 420px));
+      justify-content: center; gap: 2.5rem; padding: 3rem 1.5rem 4rem;
+    }
+
+    /* Samlekort */
+    .card {
+      --accent: var(--pink);
+      background: #fff; border-radius: 18px; overflow: hidden;
+      border: 6px solid var(--accent);
+      box-shadow: 0 18px 40px rgba(0,0,0,.12);
+      transition: transform .25s;
+    }
+    .card:hover { transform: rotate(-1.5deg) translateY(-6px); }
+    .card.andreas { --accent: var(--green); }
+    .card.andreas:hover { transform: rotate(1.5deg) translateY(-6px); }
+
+    .portrait {
+      position: relative; padding: 1.5rem 1.5rem 0;
+      background:
+        repeating-linear-gradient(135deg, rgba(255,255,255,.12) 0 12px, transparent 12px 24px),
+        var(--accent);
+    }
+    .card.andreas .portrait {
+      background:
+        repeating-linear-gradient(90deg, rgba(28,42,68,.45) 0 22px, transparent 22px 44px),
+        repeating-linear-gradient(0deg, rgba(28,42,68,.45) 0 22px, transparent 22px 44px),
+        var(--green);
+    }
+    .portrait img { display: block; width: 72%; margin: 0 auto; }
+    .number {
+      position: absolute; top: .75rem; right: 1rem;
+      font-family: Impact, "Arial Black", sans-serif; font-size: 3.5rem; color: #fff;
+      text-shadow: 3px 3px 0 rgba(0,0,0,.25);
+    }
+    .flag { position: absolute; top: 1.1rem; left: 1rem; background: #fff; border-radius: 4px; padding: .2rem .5rem; font-size: .75rem; font-weight: 700; }
+
+    .body { padding: 1.25rem 1.5rem 1.5rem; }
+    .body h2 { margin: 0; font-size: 1.7rem; }
+    .nick { margin: .1rem 0 1rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
+    .card.andreas .nick { color: var(--green); }
+
+    dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; margin: 0 0 1.25rem; font-size: .9rem; }
+    dt { color: var(--muted); }
+    dd { margin: 0; font-weight: 600; }
+
+    .bars { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: .55rem; }
+    .bars li { display: grid; grid-template-columns: 9.5rem 1fr 2.2rem; align-items: center; gap: .6rem; font-size: .82rem; }
+    .bar { height: 10px; background: #eee; border-radius: 99px; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+    .card.andreas .bar i { background: var(--green); }
+    .bars b { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .quote { margin: 0; padding: 1rem; background: var(--paper); border-radius: 10px; font-style: italic; line-height: 1.5; }
+
+    .staff { max-width: 900px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+    .staff h2 { text-align: center; font-family: Impact, "Arial Black", sans-serif; font-weight: 400; font-size: 2.2rem; letter-spacing: .03em; }
+    .staff ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .staff li { background: #fff; padding: 1rem 1.25rem; border-radius: 12px; }
+    .staff li b { display: block; }
+    .staff li span { color: var(--muted); font-size: .9rem; }
+
+    footer { text-align: center; padding: 2rem 1rem 3rem; color: var(--muted); font-size: .8rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Produkter</a>
+    <a href="status.html">Status</a>
+    <a href="team.html" aria-current="page">Team SIKL</a>
+  </nav>
+
+  <header class="intro">
+    <p class="eyebrow">Sesongen 2027</p>
+    <h1>TEAM SIKL</h1>
+    <p>Én mann med sikl, én mann uten, og et mas som startet ved et bord med for mange vinglass. Her er Norges mest lovende downhill-lag, så snart halvparten av det kjøper sykkel.</p>
+  </header>
+
+  <main class="riders">
+    <article class="card thomas">
+      <div class="portrait">
+        <span class="flag">🇳🇴 NOR</span>
+        <span class="number">#1</span>
+        <img src="img/thomas.svg" alt="Tegning av Thomas i rosa bøttehatt med et glass rosé">
+      </div>
+      <div class="body">
+        <h2>Thomas</h2>
+        <p class="nick">«Den Rosa Bøtta»</p>
+        <dl>
+          <dt>Sikl</dt><dd>SIKL Bøtte DH-1 (faktisk kjøpt!)</dd>
+          <dt>Hjelm</dt><dd>Rosa bøttehatt i teddystoff</dd>
+          <dt>Favorittunderlag</dt><dd>Stier, og terrassen etterpå</dd>
+          <dt>Sportsdrikk</dt><dd>Rosé</dd>
+          <dt>Bijobb</dt><dd>Rekrutteringsansvarlig (1 kandidat)</dd>
+          <dt>Oppvarming</dt><dd>Headbanging til hardrock</dd>
+        </dl>
+        <ul class="bars">
+          <li>Fart<span class="bar"><i data-v="72"></i></span><b>72</b></li>
+          <li>Erfaring<span class="bar"><i data-v="64"></i></span><b>64</b></li>
+          <li>Mas på Andreas<span class="bar"><i data-v="100"></i></span><b>100</b></li>
+          <li>Hatt-faktor<span class="bar"><i data-v="100"></i></span><b>100</b></li>
+          <li>Tålmodighet<span class="bar"><i data-v="3"></i></span><b>3</b></li>
+        </ul>
+        <p class="quote">«Kjøp sikl, Andreas. Jeg venter ikke for alltid. Jo, jeg gjør jo det. Men kjøp sikl.»</p>
+      </div>
+    </article>
+
+    <article class="card andreas">
+      <div class="portrait">
+        <span class="flag">🇳🇴 NOR</span>
+        <span class="number">#00</span>
+        <img src="img/andreas.svg" alt="Tegning av Andreas i trucker-caps og flanellskjorte med et glass hvitvin">
+      </div>
+      <div class="body">
+        <h2>Andreas</h2>
+        <p class="nick">«Flanell-Andreas»</p>
+        <dl>
+          <dt>Sikl</dt><dd>Ingen (Thomas jobber med saken)</dd>
+          <dt>Hjelm</dt><dd>Trucker-caps, godkjent av ingen</dd>
+          <dt>Favorittunderlag</dt><dd>Gressplen, helst i skråning</dd>
+          <dt>Sportsdrikk</dt><dd>Hvitvin, i stettglass</dd>
+          <dt>Sponsor</dt><dd>Lokale flanellprodusenter</dd>
+          <dt>Spesialitet</dt><dd>Svare «til våren»</dd>
+        </dl>
+        <ul class="bars">
+          <li>Fart<span class="bar"><i data-v="6"></i></span><b>6</b></li>
+          <li>Teori<span class="bar"><i data-v="97"></i></span><b>97</b></li>
+          <li>Rutethet<span class="bar"><i data-v="100"></i></span><b>100</b></li>
+          <li>Motstand mot mas<span class="bar"><i data-v="98"></i></span><b>98</b></li>
+          <li>Faktisk sykling<span class="bar"><i data-v="1"></i></span><b>1</b></li>
+        </ul>
+        <p class="quote">«Jeg skal kjøpe. Jeg skal bare se an litt først.»</p>
+      </div>
+    </article>
+  </main>
+
+  <section class="staff">
+    <h2>Støtteapparat</h2>
+    <ul>
+      <li><b>Lagsjef</b><span>Thomas (selvutnevnt)</span></li>
+      <li><b>Fysioterapeut</b><span>Ibux og en god sofa</span></li>
+      <li><b>Mekaniker</b><span>YouTube</span></li>
+      <li><b>Ernæringsansvarlig</b><span>Vinkartet</span></li>
+      <li><b>Sportsdirektør</b><span>Den som foreslo det først på fylla</span></li>
+      <li><b>Teamfotograf</b><span>Thomas, som sender bilder fra hver tur til Andreas</span></li>
+    </ul>
+  </section>
+
+  <footer><a href="status.html">Har Andreas kjøpt sikl ennå?</a> · sikl.no</footer>
+
+  <script>
+    // Animer statistikkstolpene når kortene kommer i syne
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.querySelectorAll('.bar i').forEach(i => i.style.width = i.dataset.v + '%');
+        io.unobserve(e.target);
+      });
+    }, { threshold: .3 });
+    document.querySelectorAll('.card').forEach(c => io.observe(c));
+  </script>
+</body>
+</html>

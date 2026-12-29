@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIKL – Norwegian Gravity Engineering</title>
+  <meta name="description" content="Downhill-sikler designet i Norge. Planlagt på fylla.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #0b0b0c; --panel: #151517; --line: #2a2a2e;
+      --text: #f2f2f2; --muted: #8d8d95;
+      --pink: #ff4fa3; --green: #3f8f55;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem clamp(1rem, 4vw, 3rem);
+      background: rgba(11,11,12,.85); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .logo { font-weight: 900; letter-spacing: .35em; font-size: 1.1rem; text-decoration: none; }
+    header nav { display: flex; gap: 1.5rem; font-size: .85rem; }
+    header nav a { text-decoration: none; color: var(--muted); }
+    header nav a:hover, header nav a[aria-current] { color: var(--text); }
+
+    .hero {
+      min-height: 88vh; display: grid; place-items: center; text-align: center;
+      padding: 4rem 1.5rem;
+      background:
+        radial-gradient(ellipse at 50% 120%, rgba(255,79,163,.25), transparent 60%),
+        linear-gradient(180deg, #0b0b0c, #111114);
+      overflow: hidden;
+    }
+    .hero h1 {
+      margin: 0; font-size: clamp(5rem, 20vw, 15rem); font-weight: 900;
+      letter-spacing: .12em; line-height: .9;
+      background: linear-gradient(180deg, #fff 30%, #555);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .eyebrow { text-transform: uppercase; letter-spacing: .4em; font-size: .75rem; color: var(--muted); margin: 0 0 1.5rem; }
+    .hero .tagline { font-size: clamp(1.1rem, 2.4vw, 1.5rem); color: var(--muted); margin: 1.5rem 0 2.5rem; }
+    .hero .tagline em { color: var(--text); font-style: normal; }
+    .btn {
+      display: inline-block; border: 1px solid var(--text); color: var(--text);
+      padding: .9rem 2rem; text-decoration: none; text-transform: uppercase;
+      letter-spacing: .2em; font-size: .8rem; background: transparent; cursor: pointer;
+      font-family: inherit; transition: background .2s, color .2s;
+    }
+    .btn:hover { background: var(--text); color: var(--bg); }
+    .hero-bike { display: block; margin-left: auto; margin-right: auto; width: min(720px, 90vw); color: #3a3a40; margin-top: 3rem; animation: roll 6s ease-in-out infinite; }
+    @keyframes roll { 0%,100% { transform: translateX(-2%) } 50% { transform: translateX(2%) rotate(1deg) } }
+
+    section { padding: clamp(4rem, 10vw, 8rem) clamp(1rem, 6vw, 5rem); }
+
+    .product {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 5rem);
+      align-items: center; max-width: 1200px; margin: 0 auto;
+      border-top: 1px solid var(--line);
+    }
+    .product.reverse { grid-template-columns: 1fr 1.2fr; }
+    .product.reverse .visual { order: 2; }
+    @media (max-width: 800px) {
+      .product, .product.reverse { grid-template-columns: 1fr; }
+      .product.reverse .visual { order: 0; }
+    }
+    .visual {
+      background: var(--panel); border-radius: 4px; padding: 2rem;
+      position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center;
+    }
+    .visual svg { width: 100%; }
+    .visual .badge {
+      position: absolute; top: 1rem; left: 1rem; font-size: .7rem; letter-spacing: .2em;
+      text-transform: uppercase; padding: .35rem .6rem; border: 1px solid currentColor;
+    }
+    .visual .mascot { position: absolute; right: .5rem; bottom: .5rem; width: 26%; }
+
+    .product h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); margin: 0 0 .25rem; font-weight: 900; letter-spacing: -.01em; }
+    .product .sub { color: var(--muted); margin: 0 0 1.5rem; font-size: 1.05rem; }
+    .product p { line-height: 1.6; color: #c9c9cf; }
+
+    table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: .9rem; }
+    th, td { text-align: left; padding: .6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 400; width: 45%; }
+
+    .price { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .price b { font-size: 1.8rem; }
+    .price span { color: var(--muted); font-size: .85rem; }
+
+    .pink { color: var(--pink); }
+    .green { color: #6fcf88; }
+
+    .tech { max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--line); }
+    .tech h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 3rem; font-weight: 900; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
+    .feature { background: var(--panel); padding: 2rem; border-radius: 4px; }
+    .feature h3 { margin: 0 0 .75rem; font-size: 1.1rem; }
+    .feature p { margin: 0; color: var(--muted); line-height: 1.6; font-size: .95rem; }
+    .feature .n { font-size: 2.5rem; font-weight: 900; color: #333; display: block; margin-bottom: 1rem; }
+
+    .quote { text-align: center; max-width: 900px; margin: 0 auto; }
+    .quote blockquote { font-size: clamp(1.5rem, 3.5vw, 2.6rem); font-weight: 300; line-height: 1.3; margin: 0 0 1.5rem; }
+    .quote cite { color: var(--muted); font-style: normal; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 3rem clamp(1rem, 6vw, 5rem);
+      color: var(--muted); font-size: .8rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 2rem; transform: translate(-50%, 150%);
+      background: var(--text); color: var(--bg); padding: 1rem 1.5rem; max-width: min(90vw, 460px);
+      font-size: .95rem; line-height: 1.4; transition: transform .35s ease, opacity .35s; z-index: 20; opacity: 0; pointer-events: none;
+      box-shadow: 0 10px 40px rgba(0,0,0,.5);
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+  </style>
+</head>
+<body>
+  <!-- Felles sykkeltegning, gjenbrukt med forskjellige farger -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="bike" viewBox="0 0 420 250">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Hjul -->
+        <g stroke="#2a2a2e" stroke-width="14">
+          <circle cx="85" cy="180" r="60"/>
+          <circle cx="335" cy="180" r="60"/>
+        </g>
+        <g stroke="#555" stroke-width="2">
+          <circle cx="85" cy="180" r="50"/>
+          <circle cx="335" cy="180" r="50"/>
+          <path d="M85 130 V230 M35 180 H135 M50 145 L120 215 M120 145 L50 215"/>
+          <path d="M335 130 V230 M285 180 H385 M300 145 L370 215 M370 145 L300 215"/>
+        </g>
+        <circle cx="85" cy="180" r="7" fill="#777" stroke="none"/>
+        <circle cx="335" cy="180" r="7" fill="#777" stroke="none"/>
+        <!-- Ramme -->
+        <g stroke="currentColor" stroke-width="10">
+          <path d="M200 185 L300 98"/>             <!-- framrør -->
+          <path d="M200 185 L178 88"/>             <!-- setepinnerør -->
+          <path d="M182 100 L292 80"/>             <!-- overrør -->
+          <path d="M292 72 L304 108"/>             <!-- styrerør -->
+          <path d="M200 185 L85 180"/>             <!-- kjedestag -->
+          <path d="M85 180 L168 122 L200 185"/>   <!-- bakstag / link -->
+        </g>
+        <!-- Gaffel (dobbel krone) -->
+        <g stroke="#cfcfd4" stroke-width="7">
+          <path d="M296 66 L335 180"/>
+          <path d="M288 74 L312 74"/>
+          <path d="M296 96 L318 96"/>
+        </g>
+        <!-- Demper -->
+        <path d="M188 128 L246 140" stroke="#f5c542" stroke-width="9"/>
+        <path d="M200 131 L232 137" stroke="#222" stroke-width="3"/>
+        <!-- Sete og styre -->
+        <path d="M150 82 Q175 74 200 80" stroke="#1a1a1a" stroke-width="9"/>
+        <path d="M176 92 L178 82" stroke="#888" stroke-width="5"/>
+        <path d="M282 60 L314 54" stroke="#1a1a1a" stroke-width="7"/>
+        <path d="M296 66 L298 58" stroke="#888" stroke-width="6"/>
+        <!-- Kranksett -->
+        <circle cx="200" cy="185" r="14" stroke="#888" stroke-width="4"/>
+        <path d="M200 185 L222 206" stroke="#888" stroke-width="6"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <header>
+    <a class="logo" href="index.html">SIKL</a>
+    <nav>
+      <a href="index.html" aria-current="page">Produkter</a>
+      <a href="status.html">Status</a>
+      <a href="team.html">Team SIKL</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Norwegian Gravity Engineering</p>
+      <h1>SIKL</h1>
+      <p class="tagline">Designet i Norge. <em>Planlagt på fylla.</em></p>
+      <a class="btn" href="#dh1">Se modellene</a>
+      <svg class="hero-bike" viewBox="0 0 420 250" aria-hidden="true"><use href="#bike"/></svg>
+    </div>
+  </div>
+
+  <section class="product" id="dh1">
+    <div class="visual pink">
+      <span class="badge">Faktisk i bruk</span>
+      <svg viewBox="0 0 420 250" aria-label="Rosa downhill-sikl"><use href="#bike"/></svg>
+      <img class="mascot" src="img/thomas.svg" alt="">
+    </div>
+    <div>
+      <h2>SIKL Bøtte DH-1</h2>
+      <p class="sub pink">Rosa. Lodden. Faktisk kjørt.</p>
+      <p>
+        Bøtte DH-1 er den eneste SIKL-en som faktisk har vært ute i terrenget.
+        Den eies av Thomas, som kjører den jevnlig og gjerne forteller deg om det.
+        Mest av alt forteller han det til Andreas.
+      </p>
+      <table>
+        <tr><th>Vandring</th><td>200 mm foran / mange turer</td></tr>
+        <tr><th>Rammemateriale</th><td>Teddy-aluminium med fleece-finish</td></tr>
+        <tr><th>Hjulstørrelse</th><td>29" foran, 27,5" bak, 750 ml i flaskeholderen</td></tr>
+        <tr><th>Hjelmsystem</th><td>BøtteFit™ (hjelmen går ikke over hatten, så hatten <em>er</em> hjelmen)</td></tr>
+        <tr><th>Vekt</th><td>16,4 kg (19,8 kg med fullt kjøleskap)</td></tr>
+        <tr><th>Anbefalt terreng</th><td>Hvor som helst, så lenge Andreas blir med</td></tr>
+        <tr><th>Fargevalg</th><td>Rosa</td></tr>
+      </table>
+      <div class="price"><b>kr 89 990,–</b><span>Thomas har en. Han har nevnt det.</span></div>
+      <button class="btn buy" data-model="Bøtte DH-1">Legg i handlekurv</button>
+    </div>
+  </section>
+
+  <section class="product reverse" id="flanell">
+    <div class="visual green">
+      <span class="badge">Ennå ikke kjøpt</span>
+      <svg viewBox="0 0 420 250" aria-label="Grønn downhill-sikl"><use href="#bike"/></svg>
+      <img class="mascot" src="img/andreas.svg" alt="">
+    </div>
+    <div>
+      <h2>SIKL Flanell Pro</h2>
+      <p class="sub green">Rutete. Rolig. Snakker mest om det.</p>
+      <p>
+        Flanell Pro er laget for rytteren som har sett alle videoene og har sterke meninger om geometri,
+        men som foretrekker å oppleve sporten fra en gressplen med et glass hvitvin.
+        Den har vår patenterte Flanell-Damping™, som absorberer både støt og mas. Thomas har sendt Andreas lenken til denne siden 14 ganger.
+      </p>
+      <table>
+        <tr><th>Vandring</th><td>180 mm / mest muntlig</td></tr>
+        <tr><th>Rammemateriale</th><td>Karbon kledd i grønn/blå flanell</td></tr>
+        <tr><th>Caps-kompatibilitet</th><td>Trucker-caps, ja. Hjelm, kanskje.</td></tr>
+        <tr><th>Vinglassholder</th><td>Integrert, stilk-sikret, tåler 45° helning</td></tr>
+        <tr><th>Girsystem</th><td>1×12, alle gir er «vi tar det rolig først»</td></tr>
+        <tr><th>Kjøpsbeslutning</th><td>Tatt av Thomas. Ikke av Andreas.</td></tr>
+        <tr><th>Fargevalg</th><td>Rutete</td></tr>
+      </table>
+      <div class="price"><b>kr 94 990,–</b><span>Thomas tilbyr seg å hente den for deg</span></div>
+      <button class="btn buy" data-model="Flanell Pro">Legg i handlekurv</button>
+    </div>
+  </section>
+
+  <section class="tech">
+    <p class="eyebrow">Teknologi</p>
+    <h2>Konstruert for fart.<br>Brukt til prat.</h2>
+    <div class="grid">
+      <div class="feature">
+        <span class="n">01</span>
+        <h3>RoséLock™-demper</h3>
+        <p>En demper som låser seg automatisk når rytteren har drukket mer enn to glass. I praksis betyr det at den alltid er låst.</p>
+      </div>
+      <div class="feature">
+        <span class="n">02</span>
+        <h3>Fyllageometri</h3>
+        <p>En lavere og slakere ramme med et lengre perspektiv. Rammen er utviklet i en gruppechat kl. 01:30, ved hjelp av ren intuisjon.</p>
+      </div>
+      <div class="feature">
+        <span class="n">03</span>
+        <h3>Dialekt-drivverk</h3>
+        <p>Vi er det eneste merket i verden som skriver sikl med i. Det gjør sykkelen ca. 4 % raskere, ifølge et internt notat.</p>
+      </div>
+      <div class="feature">
+        <span class="n">04</span>
+        <h3>Livstidsgaranti*</h3>
+        <p>*Garantien gjelder fram til første tur. Andreas sin første tur er ennå ikke gjennomført, så garantien hans har fortsatt full verdi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <blockquote>«Du MÅ bare kjøpe deg sikl, Andreas.»</blockquote>
+    <cite>Thomas, omtrent hver dag</cite>
+  </section>
+
+  <footer>
+    <span>© 2026 SIKL ASA · Ikke et ekte sykkelmerke · Én ekte syklist, én på vent</span>
+    <span><a href="status.html">Har Andreas kjøpt sikl ennå? →</a></span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    const replies = [
+      m => `${m} er lagt i handlekurven. Thomas er varslet og har allerede begynt å planlegge første tur.`,
+      m => `${m} kan leveres før våren. Det betyr at du ikke kan si «til våren», Andreas.`,
+      m => `Takk for bestillingen av ${m}! Thomas har sendt deg en tommel opp og fire Finn-lenker.`,
+      m => `Er du Andreas? Bestillingen av ${m} er avbrutt. Han lukket fanen av gammel vane.`,
+    ];
+    let n = 0, timer;
+    document.querySelectorAll('.buy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        toast.textContent = replies[n++ % replies.length](btn.dataset.model);
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(() => toast.classList.remove('show'), 4500);
+      });
+    });
+  </script>
+</body>
+</html>
